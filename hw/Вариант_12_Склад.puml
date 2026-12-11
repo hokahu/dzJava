@@ -1,0 +1,72 @@
+@startuml
+enum InvoiceStatus {
+  DRAFT
+  POSTED
+  CANCELLED
+}
+
+abstract class Invoice {
+  - number: String
+  - date: Date
+  - status: InvoiceStatus
+  + addLine(p: Product, qty: int, c: Cell): void
+  + post(): void
+  + totalQuantity(): int
+}
+
+class ReceiptInvoice {
+  - supplier: String
+}
+
+class ShipmentInvoice {
+  - customer: String
+}
+
+class InvoiceLine {
+  - quantity: int
+  - price: double
+  + subtotal(): double
+}
+
+class Product {
+  - sku: String
+  - name: String
+  - unit: String
+  - price: double
+}
+
+class Warehouse {
+  - name: String
+  - address: String
+  + totalStock(p: Product): int
+}
+
+class Cell {
+  - code: String
+  - capacity: int
+  + freeSpace(): int
+  + put(p: Product, qty: int): void
+  + take(p: Product, qty: int): void
+}
+
+class StockItem {
+  - quantity: int
+}
+
+class Storekeeper {
+  - name: String
+  - personnelNumber: String
+}
+
+Invoice <|-- ReceiptInvoice
+Invoice <|-- ShipmentInvoice
+Invoice "1" *-- "1..*" InvoiceLine
+InvoiceLine "0..*" --> "1" Product
+InvoiceLine "0..*" --> "1" Cell
+Warehouse "1" *-- "1..*" Cell
+Cell "1" *-- "0..*" StockItem
+StockItem "0..*" --> "1" Product
+Warehouse "1" o-- "1..*" Storekeeper
+Storekeeper "1" -- "0..*" Invoice
+Invoice --> InvoiceStatus
+@enduml
