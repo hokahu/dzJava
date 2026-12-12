@@ -49,7 +49,14 @@ public class Product {
     }
     
     public void setPrice(double price) {
-        this.price = price;
+        if (price < 0)
+        {
+            throw new IllegalArgumentException("цена не может быть меньше 0");
+        }
+        else
+        {
+            this.price = price;
+        }
     }
 
     @Override
