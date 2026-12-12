@@ -25,7 +25,7 @@ public class ProductTest {
     @DisplayName("проверка изменения цены продукта при задавании отрицательной цены")
     @Test
     void testSetPrice2() {
-        Executable temp = () -> prod.setPrice(-10); 
+        Executable temp = () -> prod.setPrice(-100); 
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, temp);
         assertEquals("цена не может быть меньше 0", exception.getMessage());
     }
