@@ -1,6 +1,7 @@
 package classes.warehouse;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class Cell {
     private String code;
@@ -12,8 +13,8 @@ public class Cell {
      * @param capacity
      */
     public Cell(String code, int capacity) {
-        this.code = code;
-        this.capacity = capacity;
+        this.setCode(code);
+        this.setCapacity(capacity);
     }
     /**
      * 
@@ -35,7 +36,11 @@ public class Cell {
      */
     public void put(Product p, int qty)
     {
-        if (qty <= this.freeSpace())
+        if (qty <=0)
+        {
+            throw new IllegalArgumentException("значение колличества объектов для складывания в ячейку должно быть >0");
+        }
+        else if (qty <= this.freeSpace())
         {
             if (items.containsKey(p))
             {
@@ -59,6 +64,10 @@ public class Cell {
      */
     public void take(Product p, int qty)
     {
+        if (qty <0)
+        {
+            throw new IllegalArgumentException("значение колличества не может быть <0");
+        }
         if (items.containsKey(p))
         {
             StockItem item = items.get(p);
@@ -75,6 +84,10 @@ public class Cell {
                 item.setQuantity(item.getQuantity() - qty);
             }
         }
+        else
+        {
+            throw new NoSuchElementException ("такого продукта в ячейке нет");
+        }
     };
     public String getCode() {
         return code;
@@ -89,7 +102,14 @@ public class Cell {
     }
 
     public void setCapacity(int capacity) {
-        this.capacity = capacity;
+        if (capacity < 0)
+        {
+            throw new IllegalArgumentException("вместимость ячейки не может быть меньше 0");
+        }
+        else
+        {
+            this.capacity = capacity;
+        }
     }
 
     public Map<Product ,StockItem> getItems() {
